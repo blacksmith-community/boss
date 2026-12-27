@@ -52,7 +52,8 @@ var opt struct {
 	} `cli:"log, logs"`
 
 	List struct {
-		Long bool `cli:"-l, --long"`
+		Services []string `cli:"-s, --service"`
+		Long     bool     `cli:"-l, --long"`
 	} `cli:"list, ls"`
 
 	Catalog struct {
@@ -243,6 +244,7 @@ func options() {
 func list_options() {
 	fmt.Printf("Command Options:\n")
 	fmt.Printf("\n")
+	fmt.Printf("  -s, --service SERVICE[/PLAN]  Match any of these names (repeatable)\n")
 	fmt.Printf("  -l, --long      Display additonal details about service instances\n")
 	fmt.Printf("\n")
 }
@@ -523,9 +525,13 @@ func main() {
 			os.Exit(1)
 		}
 
+		filters, err := parseServiceFilters(opt.List.Services)
+		bail(err)
+
 		c := connect(ctx)
 		instances, err := c.Instances()
 		bail(err)
+		instances = filters.selectInstances(instances)
 
 		if len(instances) == 0 {
 			fmt.Printf("@Y{No Blacksmith service instances found.}\n")
