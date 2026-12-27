@@ -34,7 +34,7 @@ Every command accepts `-h` for its own help. Where a command takes an instance, 
 | Command | What it does |
 |---------|--------------|
 | `boss catalog` | Prints the services and plans the broker offers |
-| `boss list` | Lists the service instances |
+| `boss list` | Lists the service instances. Repeat `-s SERVICE[/PLAN]` to match any of several names. For example, `boss list -s redis -s mysql/small` shows every redis instance and only the small mysql instances. |
 | `boss log` | Prints the broker's own log, with `--file`, `--limit`, and `--offset` |
 | `boss create SERVICE/PLAN` | Provisions an instance, with `-i ID`, `-c PARAMS`, and `-f` |
 | `boss update INSTANCE` | Changes parameters with `-c PARAMS`, or the plan with `--plan NAME` |
